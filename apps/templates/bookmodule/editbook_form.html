@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Book (Form)</title>
+</head>
+<body>
+
+<h1>Edit Book Using Django Form</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {{ form.as_p }}
+    
+    <button type="submit">Update Book</button>
+</form>
+
+<br>
+<a href="/books/lab9_part2/listbooks">Back to List</a>
+
+</body>
+</html>

@@ -1,10 +1,12 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import Book_lab9
 from django.db.models import F, ExpressionWrapper, FloatField, Sum
 from .models import Book_lab9, Publisher
 from django.db.models import Q
 from django.db.models import Count, Sum, Avg, Max, Min
+from .models import Book
+from .forms import BookForm
 
 
 
@@ -185,3 +187,77 @@ def lab9_task6(request):
     )
 
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
+
+def list_books(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/listbooks.html', {'books': books})
+
+
+def add_book(request):
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        author = request.POST.get('author')
+        price = request.POST.get('price')
+
+        Book.objects.create(title=title, author=author, price=price)
+
+        return redirect('list_books')
+
+    return render(request, 'bookmodule/addbook.html')
+
+
+def edit_book(request, id):
+    book = Book.objects.get(id=id)
+
+    if request.method == 'POST':
+        book.title = request.POST.get('title')
+        book.author = request.POST.get('author')
+        book.price = request.POST.get('price')
+        book.save()
+
+        return redirect('list_books')
+
+    return render(request, 'bookmodule/editbook.html', {'book': book})
+
+
+def delete_book(request, id):
+    book = Book.objects.get(id=id)
+    book.delete()
+    return redirect('list_books')
+
+
+def list_books_form(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/listbooks_form.html', {'books': books})
+
+
+def add_book_form(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('list_books_form')
+    else:
+        form = BookForm()
+
+    return render(request, 'bookmodule/addbook_form.html', {'form': form})
+
+
+def edit_book_form(request, id):
+    book = Book.objects.get(id=id)
+
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect('list_books_form')
+    else:
+        form = BookForm(instance=book)
+
+    return render(request, 'bookmodule/editbook_form.html', {'form': form})
+
+
+def delete_book_form(request, id):
+    book = Book.objects.get(id=id)
+    book.delete()
+    return redirect('list_books_form')
