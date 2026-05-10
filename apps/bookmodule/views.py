@@ -7,6 +7,12 @@ from django.db.models import Q
 from django.db.models import Count, Sum, Avg, Max, Min
 from .models import Book
 from .forms import BookForm
+from .models import Student
+from .forms import StudentForm
+from .models import Student2
+from .forms import Student2Form
+from .models import Product
+from .forms import ProductForm
 
 
 
@@ -261,3 +267,112 @@ def delete_book_form(request, id):
     book = Book.objects.get(id=id)
     book.delete()
     return redirect('list_books_form')
+
+def student_list(request):
+
+    students = Student.objects.all()
+
+    return render(request,
+                  'bookmodule/student_list.html',
+                  {'students': students})
+
+
+def add_student(request):
+
+    if request.method == 'POST':
+
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('student_list')
+
+    else:
+        form = StudentForm()
+
+    return render(request,
+                  'bookmodule/add_student.html',
+                  {'form': form})
+
+
+def update_student(request, id):
+
+    student = Student.objects.get(id=id)
+
+    if request.method == 'POST':
+
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('student_list')
+
+    else:
+        form = StudentForm(instance=student)
+
+    return render(request,
+                  'bookmodule/add_student.html',
+                  {'form': form})
+
+
+def delete_student(request, id):
+
+    student = Student.objects.get(id=id)
+
+    student.delete()
+
+    return redirect('student_list')
+
+
+def student2_list(request):
+
+    students = Student2.objects.all()
+
+    return render(request,
+                  'bookmodule/student2_list.html',
+                  {'students': students})
+
+
+def add_student2(request):
+
+    if request.method == 'POST':
+
+        form = Student2Form(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('student2_list')
+
+    else:
+        form = Student2Form()
+
+    return render(request,
+                  'bookmodule/add_student2.html',
+                  {'form': form})
+
+
+def product_list(request):
+
+    products = Product.objects.all()
+
+    return render(request,
+                  'bookmodule/product_list.html',
+                  {'products': products})
+
+def add_product(request):
+
+    if request.method == 'POST':
+
+        form = ProductForm(request.POST,
+                           request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('product_list')
+
+    else:
+        form = ProductForm()
+
+    return render(request,
+                  'bookmodule/add_product.html',
+                  {'form': form})

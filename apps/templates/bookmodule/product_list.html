@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Products</title>
+</head>
+
+<body>
+
+<h1>Products List</h1>
+
+<a href="{% url 'add_product' %}">
+Add Product
+</a>
+
+<hr>
+
+{% for p in products %}
+
+<p>
+{{p.name}}
+</p>
+
+<img src="{{p.image.url}}" width="200">
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

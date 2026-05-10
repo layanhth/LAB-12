@@ -32,5 +32,13 @@ urlpatterns = [
     path('lab9_part2/addbook', views.add_book_form, name='add_book_form'),
     path('lab9_part2/editbook/<int:id>', views.edit_book_form, name='edit_book_form'),
     path('lab9_part2/deletebook/<int:id>', views.delete_book_form, name='delete_book_form'),
+    path('students/', views.student_list, name='student_list'),
+    path('addstudent/', views.add_student, name='add_student'),
+    path('updatestudent/<int:id>/', views.update_student, name='update_student'),
+    path('deletestudent/<int:id>/', views.delete_student, name='delete_student'),
+    path('students2/', views.student2_list, name='student2_list'),
+    path('addstudent2/', views.add_student2, name='add_student2'),
+    path('products/', views.product_list, name='product_list'),
+    path('addproduct/', views.add_product, name='add_product'),
 ]
 

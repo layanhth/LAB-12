@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Student2</title>
+</head>
+
+<body>
+
+<h1>Add Student2</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{form.as_p}}
+
+    <button type="submit">Save</button>
+
+</form>
+
+<br>
+
+<a href="{% url 'student2_list' %}">Back</a>
+
+</body>
+</html>

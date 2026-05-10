@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Students</title>
+</head>
+
+<body>
+
+<h1>Students List</h1>
+
+<a href="{% url 'add_student' %}">Add Student</a>
+
+<hr>
+
+{% for s in students %}
+
+<p>
+    Name: {{s.name}}
+</p>
+
+<p>
+    Age: {{s.age}}
+</p>
+
+<p>
+    Address: {{s.address}}
+</p>
+
+<a href="{% url 'update_student' s.id %}">Update</a>
+
+<a href="{% url 'delete_student' s.id %}">Delete</a>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
