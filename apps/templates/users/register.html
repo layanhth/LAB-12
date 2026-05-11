@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h1>Register Page</h1>
+
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Username</label>
+    <input type="text" name="username">
+
+    <br><br>
+
+    <label>Password</label>
+    <input type="password" name="password">
+
+    <br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<a href="{% url 'login' %}">Login</a>
+
+</body>
+</html>

@@ -13,8 +13,9 @@ from .models import Student2
 from .forms import Student2Form
 from .models import Product
 from .forms import ProductForm
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 
 def index2(request, val1=0):
     try:
